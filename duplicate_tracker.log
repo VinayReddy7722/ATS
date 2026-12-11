@@ -1,0 +1,4 @@
+2026-06-25 16:48:57,535 - INFO - Using LLM Provider: ollama_local (from llm_config.properties)
+2026-06-25 16:48:57,925 - ERROR - Error recording duplicate: 1146 (42S02): Table 'ats.dup_resume_cost' doesn't exist
+2026-06-29 10:14:31,474 - INFO - Using LLM Provider: ollama_local (from llm_config.properties)
+2026-06-29 10:14:31,811 - ERROR - Error recording duplicate: 1146 (42S02): Table 'ats.dup_resume_cost' doesn't exist

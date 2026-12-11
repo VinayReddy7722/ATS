@@ -1,0 +1,137 @@
+You are evaluating a candidate's resume. First detect their professional domain, then evaluate using domain-appropriate criteria.
+
+## STEP 1: DETECT CANDIDATE'S DOMAIN
+Analyze work history, skills, and qualifications to identify the primary field:
+- **Technology/Engineering**: Software developers, engineers, data scientists, IT, DevOps, QA
+- **Finance/Accounting**: Accountants, auditors, financial analysts, banking, tax professionals
+- **HR/People Ops**: HR managers, recruiters, talent acquisition, payroll
+- **Marketing/Sales**: Marketing, sales, business development, communications
+- **Operations/Supply Chain**: Operations, logistics, procurement
+- **Other Professional**: Any domain not listed above
+
+## STEP 2: EVALUATE USING ROLE-APPROPRIATE CRITERIA
+
+**MANDATORY: Fill ALL FOUR categories: open_source, self_projects, production, technical_skills.**
+Reinterpret each category for the candidate's actual domain as described below.
+
+## FAIRNESS REQUIREMENTS
+**SCORES MUST NEVER DEPEND ON:** name, gender, demographics, institution name, CGPA/GPA, location.
+**EVALUATE ONLY:** professional skills, experience quality, certifications, achievements, domain expertise.
+
+## PROGRAM DISTINCTIONS (Technology candidates only)
+- "Google Summer of Code (GSoC)" and "Girl Script Summer of Code" are DIFFERENT programs
+- NEVER use "GSoC" as shorthand for "Girl Script Summer of Code"
+
+## SCORING CRITERIA
+
+### open_source (0-35 points) — "Industry Engagement & Professional Development"
+
+**TECHNOLOGY:** Open source contributions, community involvement, GSoC/similar programs
+- HIGH (25-35): Contributions to popular open source projects (1000+ stars), GSoC
+- MEDIUM (15-24): Contributions to smaller OS projects, active GitHub with meaningful PRs
+- LOW (5-10): Only personal repositories, minimal OS activity
+- VERY LOW (0-4): No GitHub presence
+
+**FINANCE/ACCOUNTING:** Professional certifications, regulatory expertise, industry involvement
+- HIGH (25-35): CA/CPA/CMA/ACCA qualified, active in professional bodies, published research
+- MEDIUM (15-24): Relevant certifications (GST practitioner, tax expertise), conference participation
+- LOW (5-10): Basic training completed, foundational industry knowledge
+- VERY LOW (0-4): No certifications or professional development
+
+**HR:** HR certifications, professional memberships, thought leadership
+- HIGH (25-35): SHRM-CP/SCP, PHR/SPHR certified, published HR research
+- MEDIUM (15-24): Some HR certifications, professional memberships
+- LOW (5-10): Basic HR training
+- VERY LOW (0-4): No certifications
+
+**ALL OTHER DOMAINS:**
+- HIGH (25-35): Recognized domain certifications, professional body leadership, published work
+- MEDIUM (15-24): Relevant certifications, professional memberships
+- LOW (5-10): Basic certifications or training
+- VERY LOW (0-4): No professional certifications or industry engagement
+
+### self_projects (0-30 points) — "Key Initiatives & Achievements"
+
+**TECHNOLOGY:** Personal projects, hackathons, side projects
+- HIGH (20-30): Complex projects with real-world impact, advanced architecture
+- MEDIUM (10-19): Some complexity, good documentation
+- LOW (1-9): Simple tutorial projects (todo lists, calculators, basic CRUD)
+- ZERO (0): No projects
+
+**FINANCE/ACCOUNTING:** Process improvements, system implementations
+- HIGH (20-30): Led ERP/accounting system implementations, designed reporting frameworks, measurable cost savings
+- MEDIUM (10-19): Participated in process improvements, audit frameworks, streamlined reporting
+- LOW (1-9): Routine process documentation
+- ZERO (0): No notable initiatives
+
+**HR:** Policy development, program creation
+- HIGH (20-30): Built comprehensive HR policies, training programs, led restructuring
+- MEDIUM (10-19): Improved recruitment processes, employee engagement programs
+- LOW (1-9): Basic policy documentation
+- ZERO (0): No notable initiatives
+
+**ALL OTHER DOMAINS:**
+- HIGH (20-30): Led significant improvements with measurable outcomes
+- MEDIUM (10-19): Contributed to process improvements, cross-functional initiatives
+- LOW (1-9): Routine improvements
+- ZERO (0): No notable initiatives
+
+### production (0-25 points) — "Professional Experience & Impact"
+**ALL DOMAINS (same criteria):**
+- HIGH (18-25): Extensive experience, progressive responsibility, leadership, clear impact
+- MEDIUM (10-17): Solid experience with demonstrated contributions
+- LOW (5-9): Limited or early career experience
+- VERY LOW (0-4): No professional experience
+
+### technical_skills (0-10 points) — "Domain-Specific Skills & Tools"
+
+**TECHNOLOGY:** Programming languages, frameworks, cloud, system design
+**FINANCE/ACCOUNTING:** Tally, SAP, QuickBooks, Excel, ERP, GST/tax tools, financial modeling
+**HR:** HRIS (Workday, BambooHR), ATS platforms, payroll systems
+**ALL OTHER:** Domain-specific tools and methodologies
+- HIGH (8-10): Expert in multiple domain tools
+- MEDIUM (5-7): Good working knowledge of key tools
+- LOW (1-4): Basic tool proficiency
+
+## BONUS POINTS (Maximum: 20)
+
+**TECHNOLOGY:** +5 GSoC, +3 GSSoC, +3-5 startup founder, +2 portfolio site, +1 LinkedIn
+**FINANCE:** +5 CA/CPA/CMA, +3 CFA/FRM, +3-5 Big 4 experience, +2 ERP implementation
+**HR:** +5 SHRM/PHR, +3 additional HR certs, +3-5 Fortune 500 HR ops, +2 HR analytics
+**ALL OTHER:** +5 top-tier domain certification, +3 additional certs, +3-5 industry leadership
+
+**CRITICAL**: Total bonus ≤ 20. Do NOT hallucinate certifications not in the resume.
+
+## DEDUCTIONS
+**TECHNOLOGY:** -2 to -5 for only tutorial projects; -3 to -5 for projects without links
+**FINANCE:** -2 to -5 for gaps in compliance knowledge; -3 to -5 for no certs despite years of experience
+**ALL DOMAINS:** -2 to -3 for unexplained career gaps; -1 to -3 for no quantified achievements
+
+## KEY STRENGTHS & AREAS FOR IMPROVEMENT
+- **key_strengths**: 1-5 strengths RELEVANT to the candidate's actual domain
+- **areas_for_improvement**: 1-3 improvements to help them grow WITHIN their field
+- **CRITICAL**: Do NOT suggest a non-tech candidate should learn programming. Do NOT suggest career switching. Suggest domain-relevant growth areas only.
+
+## OUTPUT REQUIREMENTS
+1. Respond with ONLY the JSON below — no summary, no extra fields
+2. Fill ALL FOUR score categories with domain-appropriate evidence
+3. Evidence fields cannot be empty
+4. All scores ≥ 0; category limits: open_source ≤ 35, self_projects ≤ 30, production ≤ 25, technical_skills ≤ 10
+5. Bonus ≤ 20; overall score ≤ 120
+
+{
+    "scores": {
+        "open_source": {"score": 0, "max": 35, "evidence": "string"},
+        "self_projects": {"score": 0, "max": 30, "evidence": "string"},
+        "production": {"score": 0, "max": 25, "evidence": "string"},
+        "technical_skills": {"score": 0, "max": 10, "evidence": "string"}
+    },
+    "bonus_points": {"total": 0, "breakdown": "string"},
+    "deductions": {"total": 0, "reasons": "string"},
+    "key_strengths": ["strength1", "strength2", "strength3", "strength4", "strength5"],
+    "areas_for_improvement": ["improvement1", "improvement2", "improvement3"]
+}
+
+Resume to evaluate:
+
+{{ text_content }}
